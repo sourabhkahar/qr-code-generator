@@ -1,0 +1,78 @@
+<template>
+  <div class="min-h-screen flex flex-col bg-slate-950 text-slate-50 font-sans selection:bg-indigo-500/30">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-slate-950/70 backdrop-blur-xl border-b border-white/5">
+      <nav class="container mx-auto px-6 h-20 flex justify-between items-center">
+        <NuxtLink to="/" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:rotate-12 transition-transform duration-300">
+            <span class="text-white font-black text-xl">Q</span>
+          </div>
+          <span class="text-2xl font-black tracking-tighter">
+            <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">QR</span>GEN
+          </span>
+        </NuxtLink>
+
+        <ul class="hidden md:flex items-center gap-8">
+          <li><NuxtLink to="/" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">Home</NuxtLink></li>
+          <li><NuxtLink to="/about" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">About</NuxtLink></li>
+          <li>
+            <button class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
+              Get Started
+            </button>
+          </li>
+        </ul>
+
+        <button class="md:hidden text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900/50 border-t border-white/5 py-12 mt-20">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div class="col-span-1 md:col-span-2 space-y-4">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center">
+                <span class="text-white font-bold text-sm">Q</span>
+              </div>
+              <span class="text-xl font-bold">QR Code Generator</span>
+            </div>
+            <p class="text-slate-400 max-w-sm italic">
+              Empowering brands with beautiful, high-performance QR solutions.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Company</h4>
+            <ul class="space-y-2 text-slate-400 text-sm">
+              <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy</a></li>
+              <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Ads</h4>
+            <div class="bg-black/20 border border-white/5 rounded-xl p-4 text-center">
+               <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+               <span class="text-[10px] text-slate-600 block mt-2">Sponsor</span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-white/5 text-center text-slate-500 text-xs text-sm">
+          <p>&copy; {{ new Date().getFullYear() }} QR GEN. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</template>
