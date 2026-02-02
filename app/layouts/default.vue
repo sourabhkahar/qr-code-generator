@@ -52,8 +52,8 @@
           <div>
             <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Company</h4>
             <ul class="space-y-2 text-slate-400 text-sm">
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms</a></li>
+              <li><NuxtLink to="/privacy-policy" class="hover:text-indigo-400 transition-colors">Privacy</NuxtLink></li>
+              <li><NuxtLink to="/terms" class="hover:text-indigo-400 transition-colors">Terms</NuxtLink></li>
             </ul>
           </div>
           <div>

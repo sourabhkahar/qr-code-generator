@@ -7,7 +7,7 @@ useHead({
   script: [
     {
       async: true,
-      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX',
+      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5313705719496946',
       crossorigin: 'anonymous'
     }
   ]

@@ -16,7 +16,7 @@ useHead({
   script: [
     {
       async: true,
-      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX', // REPLACE WITH YOUR ID
+      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5313705719496946', // REPLACE WITH YOUR ID
       crossorigin: 'anonymous'
     }
   ],
