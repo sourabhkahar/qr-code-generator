@@ -59,9 +59,11 @@
 
 <script setup lang="ts">
 useHead({
-  title: 'Terms and Conditions',
+  title: 'Terms and Conditions - QR Code Generator',
   meta: [
-    { name: 'description', content: 'Our terms and conditions for using the service.' }
+    { name: 'description', content: 'Review the Terms and Conditions for using QR Code Generator. Understand your rights, obligations, and our usage policies.' },
+    { property: 'og:title', content: 'Terms and Conditions - QR Code Generator' },
+    { property: 'og:description', content: 'Legal agreement and usage guidelines for our services.' }
   ]
 })
 </script>

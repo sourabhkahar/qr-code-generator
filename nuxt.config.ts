@@ -7,6 +7,11 @@ export default defineNuxtConfig({
     preset: 'static'
   },
   css: ['@/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      siteUrl: 'https://qr-gen.com'
+    }
+  },
   app: {
     head: {
       htmlAttrs: {

@@ -62,9 +62,12 @@
 
 <script setup lang="ts">
 useHead({
-  title: 'Privacy Policy',
+  title: 'Privacy Policy - QR Code Generator',
   meta: [
-    { name: 'description', content: 'Our privacy policy outlines how we handle your data.' }
+    { name: 'description', content: 'Read our Privacy Policy to understand how QR Code Generator collects, uses, and protects your personal information.' },
+     // Common for legal pages to establish trust
+    { property: 'og:title', content: 'Privacy Policy - QR Code Generator' },
+    { property: 'og:description', content: 'Our commitment to your data privacy and security.' }
   ]
 })
 </script>

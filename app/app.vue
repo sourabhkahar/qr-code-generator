@@ -1,26 +1,32 @@
 <script setup lang="ts">
+const route = useRoute()
+const config = useRuntimeConfig()
+const canonicalUrl = computed(() => `${config.public.siteUrl}${route.path === '/' ? '' : route.path}`)
+
 // Global SEO and Ads Configuration
 useHead({
   titleTemplate: (titleChunk) => {
-    return titleChunk ? `${titleChunk} - QR Code Generator` : 'Free QR Code Generator | Create Custom QR Codes';
+    return titleChunk ? `${titleChunk} | QR Code Generator` : 'Free QR Code Generator - Create Custom QR Codes';
+  },
+  htmlAttrs: {
+    lang: 'en',
+    dir: 'ltr'
   },
   meta: [
-    { name: 'description', content: 'Create beautiful, high-quality QR codes for free. Supports URLs, Text, WiFi, and more.' },
+    { name: 'description', content: 'Create beautiful, high-quality QR codes for free. Supports URLs, Text, WiFi, vCard, and more. Customize with logos and download in SVG/PNG/PDF.' },
     { name: 'author', content: 'QR Code Generator Team' },
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    { charset: 'utf-8' },
     // Open Graph
-    { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'QR Code Generator' },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:locale', content: 'en_US' },
     // Twitter
     { name: 'twitter:card', content: 'summary_large_image' },
-  ],
-  script: [
-    {
-      async: true,
-      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5313705719496946', // REPLACE WITH YOUR ID
-      crossorigin: 'anonymous'
-    }
+    { name: 'twitter:site', content: '@qrgen' },
   ],
   link: [
+    { rel: 'canonical', href: canonicalUrl },
     { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

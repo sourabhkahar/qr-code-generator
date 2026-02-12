@@ -14,11 +14,12 @@
 
         <ul class="hidden md:flex items-center gap-8">
           <li><NuxtLink to="/" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">Home</NuxtLink></li>
+          <li><NuxtLink to="/favicon-generator" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">Favicon</NuxtLink></li>
           <li><NuxtLink to="/about" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">About</NuxtLink></li>
           <li>
-            <button class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
+            <NuxtLink to="/qr-generator" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 active:scale-95 text-white">
               Get Started
-            </button>
+            </NuxtLink>
           </li>
         </ul>
 
@@ -50,24 +51,20 @@
             </p>
           </div>
           <div>
+            <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Tools</h4>
+            <ul class="space-y-2 text-slate-400 text-sm mb-6">
+              <li><NuxtLink to="/qr-generator" class="hover:text-indigo-400 transition-colors">QR Generator</NuxtLink></li>
+              <li><NuxtLink to="/favicon-generator" class="hover:text-indigo-400 transition-colors">Favicon Generator</NuxtLink></li>
+            </ul>
+          </div>
+          <div>
             <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Company</h4>
             <ul class="space-y-2 text-slate-400 text-sm">
               <li><NuxtLink to="/privacy-policy" class="hover:text-indigo-400 transition-colors">Privacy</NuxtLink></li>
               <li><NuxtLink to="/terms" class="hover:text-indigo-400 transition-colors">Terms</NuxtLink></li>
             </ul>
           </div>
-          <div>
-            <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Ads</h4>
-            <div class="bg-black/20 border border-white/5 rounded-xl p-4 text-center">
-               <ins class="adsbygoogle"
-                 style="display:block"
-                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-                 data-ad-slot="XXXXXXXXXX"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true"></ins>
-               <span class="text-[10px] text-slate-600 block mt-2">Sponsor</span>
-            </div>
-          </div>
+         
         </div>
         <div class="pt-8 border-t border-white/5 text-center text-slate-500 text-xs text-sm">
           <p>&copy; {{ new Date().getFullYear() }} QR GEN. All rights reserved.</p>

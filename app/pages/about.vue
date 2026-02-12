@@ -1,6 +1,33 @@
 <script setup lang="ts">
 useHead({
-  title: 'About Us',
+  title: 'About Us - The QR Gen Mission',
+  meta: [
+    { name: 'description', content: 'We redefine the digital bridge with aesthetic, high-performance QR codes. Learn about our mission to make every scan beautiful.' },
+    { name: 'keywords', content: 'QR code generator about, QR code mission, best QR code tool, aesthetic QR codes' },
+    // Open Graph
+    { property: 'og:title', content: 'About QR Gen - Redefining the Code' },
+    { property: 'og:description', content: 'Technology should be beautiful. Discover how we are changing the way the world scans.' },
+    { property: 'og:url', content: 'https://qr-gen.com/about' },
+    // Twitter
+    { name: 'twitter:title', content: 'About QR Gen' },
+    { name: 'twitter:description', content: 'We make QR codes that people actually want to scan.' },
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "QR Gen",
+        "url": "https://qr-gen.com",
+        "logo": "https://qr-gen.com/logo.png",
+        "sameAs": [
+          "https://twitter.com/qrgen",
+          "https://facebook.com/qrgen"
+        ]
+      })
+    }
+  ]
 })
 </script>
 
