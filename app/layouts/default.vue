@@ -20,6 +20,7 @@ const isMobileMenuOpen = ref(false)
 
         <ul class="hidden md:flex items-center gap-8">
           <li><NuxtLink to="/" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">Home</NuxtLink></li>
+          <li><NuxtLink to="/blog" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">Blog</NuxtLink></li>
           <li><NuxtLink to="/favicon-generator" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">Favicon</NuxtLink></li>
           <li><NuxtLink to="/about" class="text-slate-400 hover:text-white transition-colors font-medium" active-class="text-indigo-400">About</NuxtLink></li>
           <li>
@@ -51,6 +52,7 @@ const isMobileMenuOpen = ref(false)
         <div v-if="isMobileMenuOpen" class="md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-xl absolute top-full left-0 w-full shadow-2xl">
           <ul class="flex flex-col p-6 gap-4">
             <li><NuxtLink to="/" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">Home</NuxtLink></li>
+            <li><NuxtLink to="/blog" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">Blog</NuxtLink></li>
             <li><NuxtLink to="/favicon-generator" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">Favicon</NuxtLink></li>
             <li><NuxtLink to="/about" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">About</NuxtLink></li>
             <li class="pt-2">
@@ -90,6 +92,14 @@ const isMobileMenuOpen = ref(false)
             </ul>
           </div>
           <div>
+            <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Blog</h4>
+            <ul class="space-y-2 text-slate-400 text-sm">
+              <li><NuxtLink to="/blog/qr-codes-for-business" class="hover:text-indigo-400 transition-colors">QR Codes for Business</NuxtLink></li>
+              <li><NuxtLink to="/blog/qr-codes-for-restaurants" class="hover:text-indigo-400 transition-colors">Restaurant QR Menus</NuxtLink></li>
+              <li><NuxtLink to="/blog/qr-code-best-practices" class="hover:text-indigo-400 transition-colors">Design Best Practices</NuxtLink></li>
+            </ul>
+          </div>
+          <div>
             <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest">Company</h4>
             <ul class="space-y-2 text-slate-400 text-sm">
               <li><NuxtLink to="/privacy-policy" class="hover:text-indigo-400 transition-colors">Privacy</NuxtLink></li>
@@ -98,8 +108,9 @@ const isMobileMenuOpen = ref(false)
           </div>
          
         </div>
-        <div class="pt-8 border-t border-white/5 text-center text-slate-500 text-xs text-sm">
+        <div class="pt-8 border-t border-white/5 text-center text-slate-500 text-xs space-y-1">
           <p>&copy; {{ new Date().getFullYear() }} QR GEN. All rights reserved.</p>
+          <p>Developed by <a href="http://glitchhead.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 transition-colors font-medium">GlitchHead</a></p>
         </div>
       </div>
     </footer>
