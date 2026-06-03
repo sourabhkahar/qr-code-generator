@@ -19,6 +19,13 @@ export default defineNuxtConfig({
       },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
+      script: [
+        {
+          src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5313705719496946',
+          async: true,
+          crossorigin: 'anonymous'
+        }
+      ]
     }
   }
 })

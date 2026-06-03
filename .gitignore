@@ -25,3 +25,6 @@ logs
 
 .firebase/
 hosting.*.cache
+
+# Lock files
+package-lock.json

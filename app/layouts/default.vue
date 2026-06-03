@@ -1,3 +1,9 @@
+<script setup>
+import { ref } from 'vue'
+
+const isMobileMenuOpen = ref(false)
+</script>
+
 <template>
   <div class="min-h-screen flex flex-col bg-slate-950 text-slate-50 font-sans selection:bg-indigo-500/30">
     <!-- Navbar -->
@@ -23,12 +29,38 @@
           </li>
         </ul>
 
-        <button class="md:hidden text-slate-400">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="md:hidden text-slate-400 hover:text-white transition-colors p-2">
+          <svg v-if="!isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+          <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </nav>
+
+      <!-- Mobile Menu -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="transform -translate-y-4 opacity-0"
+        enter-to-class="transform translate-y-0 opacity-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="transform translate-y-0 opacity-100"
+        leave-to-class="transform -translate-y-4 opacity-0"
+      >
+        <div v-if="isMobileMenuOpen" class="md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-xl absolute top-full left-0 w-full shadow-2xl">
+          <ul class="flex flex-col p-6 gap-4">
+            <li><NuxtLink to="/" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">Home</NuxtLink></li>
+            <li><NuxtLink to="/favicon-generator" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">Favicon</NuxtLink></li>
+            <li><NuxtLink to="/about" @click="isMobileMenuOpen = false" class="block text-slate-400 hover:text-white transition-colors font-medium py-2" active-class="text-indigo-400">About</NuxtLink></li>
+            <li class="pt-2">
+              <NuxtLink to="/qr-generator" @click="isMobileMenuOpen = false" class="block w-full bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 active:scale-95 text-white text-center">
+                Get Started
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </Transition>
     </header>
 
     <main class="flex-1">
