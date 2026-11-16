@@ -8,7 +8,7 @@
       <section>
         <h2 class="text-2xl font-bold text-white mb-4">1. Agreement to Terms</h2>
         <p>
-          These Terms and Conditions constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and QR Code Generator ("we," "us" or "our"), concerning your access to and use of our website.
+          These Terms and Conditions constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and ToolCom (toolcom.org) ("we," "us" or "our"), concerning your access to and use of our website.
         </p>
       </section>
 
@@ -50,7 +50,7 @@
       <section>
         <h2 class="text-2xl font-bold text-white mb-4">7. Contact Us</h2>
         <p>
-          In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at support@qr-gen.com.
+          In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at contact@toolcom.org.
         </p>
       </section>
     </div>
@@ -59,10 +59,10 @@
 
 <script setup lang="ts">
 useHead({
-  title: 'Terms and Conditions - QR Code Generator',
+  title: 'Terms and Conditions',
   meta: [
-    { name: 'description', content: 'Review the Terms and Conditions for using QR Code Generator. Understand your rights, obligations, and our usage policies.' },
-    { property: 'og:title', content: 'Terms and Conditions - QR Code Generator' },
+    { name: 'description', content: 'Review the Terms and Conditions for using ToolCom. Understand your rights, obligations, and our usage policies.' },
+    { property: 'og:title', content: 'Terms and Conditions' },
     { property: 'og:description', content: 'Legal agreement and usage guidelines for our services.' }
   ]
 })

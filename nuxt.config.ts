@@ -2,14 +2,23 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/sitemap'],
+  site: {
+    url: 'https://toolcom.org',
+    name: 'ToolCom'
+  },
   nitro: {
     preset: 'static'
+  },
+  // Old URLs → new /tools/ URLs (Firebase also sends 301s, see firebase.json)
+  routeRules: {
+    '/qr-generator': { redirect: { to: '/tools/qr-code-generator', statusCode: 301 } },
+    '/favicon-generator': { redirect: { to: '/tools/favicon-generator', statusCode: 301 } }
   },
   css: ['@/assets/css/main.css'],
   runtimeConfig: {
     public: {
-      siteUrl: 'https://qr-gen.com'
+      siteUrl: 'https://toolcom.org'
     }
   },
   app: {

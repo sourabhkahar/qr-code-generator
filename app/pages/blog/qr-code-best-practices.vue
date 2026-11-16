@@ -6,7 +6,7 @@ useHead({
     { name: 'keywords', content: 'qr code design, qr code best practices, qr code size, qr code colors, qr code placement, how to design qr code' },
     { property: 'og:title', content: 'QR Code Design Best Practices' },
     { property: 'og:description', content: 'The design rules that guarantee your QR codes get scanned.' },
-    { property: 'og:url', content: 'https://qr-gen.com/blog/qr-code-best-practices' },
+    { property: 'og:url', content: 'https://toolcom.org/blog/qr-code-best-practices' },
     { property: 'og:type', content: 'article' },
   ],
   script: [
@@ -17,8 +17,8 @@ useHead({
         "@type": "Article",
         "headline": "QR Code Design Best Practices: Make Codes People Actually Scan",
         "description": "The color, size, and placement guidelines that maximize QR code scan rates.",
-        "author": { "@type": "Organization", "name": "QR GEN" },
-        "publisher": { "@type": "Organization", "name": "QR GEN" },
+        "author": { "@type": "Organization", "name": "ToolCom" },
+        "publisher": { "@type": "Organization", "name": "ToolCom" },
         "datePublished": "2025-05-05",
         "dateModified": "2025-05-05"
       })
@@ -216,7 +216,7 @@ const dontRules = [
           <h3 class="text-2xl font-black text-white mb-4">Create a Perfectly Designed QR Code</h3>
           <p class="text-slate-400 mb-8">Apply these best practices with our free generator. Set error correction level, customize colors, and export as SVG.</p>
           <NuxtLink
-            to="/qr-generator"
+            to="/tools/qr-code-generator"
             class="inline-block bg-purple-600 hover:bg-purple-500 text-white px-10 py-4 rounded-2xl font-black text-lg transition-all shadow-xl shadow-purple-500/20 active:scale-95"
           >
             Open QR Generator →

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 useHead({
-  title: 'QR Code Blog - Guides, Tips & Industry News',
+  title: 'Blog - Guides & Tutorials',
   meta: [
     { name: 'description', content: 'Explore in-depth guides, tutorials, and tips on QR codes. Learn how to use QR codes for business, marketing, restaurants, and more.' },
     { name: 'keywords', content: 'qr code blog, qr code guide, qr code tips, qr code marketing, qr code for business' },
-    { property: 'og:title', content: 'QR Code Blog - Guides, Tips & Industry News' },
+    { property: 'og:title', content: 'ToolCom Blog - Guides & Tutorials' },
     { property: 'og:description', content: 'In-depth articles and how-to guides for QR code technology.' },
-    { property: 'og:url', content: 'https://qr-gen.com/blog' },
+    { property: 'og:url', content: 'https://toolcom.org/blog' },
   ],
   script: [
     {
@@ -14,12 +14,12 @@ useHead({
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Blog",
-        "name": "QR GEN Blog",
-        "url": "https://qr-gen.com/blog",
+        "name": "ToolCom Blog",
+        "url": "https://toolcom.org/blog",
         "description": "In-depth guides, tutorials, and industry insights on QR code technology.",
         "publisher": {
           "@type": "Organization",
-          "name": "QR GEN"
+          "name": "ToolCom"
         }
       })
     }
@@ -27,6 +27,16 @@ useHead({
 })
 
 const articles = [
+  {
+    slug: 'qr-code-complete-guide',
+    category: 'Guide',
+    categoryColor: 'indigo',
+    readTime: '10 min read',
+    date: 'Nov 16, 2026',
+    emoji: '📘',
+    title: 'QR Codes Explained: The Complete Guide',
+    excerpt: 'Where QR codes came from, how the pattern actually stores data, what error correction levels mean, static vs dynamic codes, and where QR codes are used today.',
+  },
   {
     slug: 'qr-codes-for-business',
     category: 'Business',
@@ -79,7 +89,7 @@ const colorMap: Record<string, string> = {
           Knowledge Base
         </div>
         <h1 class="text-5xl md:text-7xl font-black tracking-tighter text-white leading-none mb-6">
-          THE QR CODE <br />
+          THE TOOLCOM <br />
           <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">BLOG</span>
         </h1>
         <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
@@ -140,7 +150,7 @@ const colorMap: Record<string, string> = {
         <h2 class="text-3xl font-black text-white mb-4">Ready to create your first QR code?</h2>
         <p class="text-slate-400 mb-8">Apply what you've learned. Our free generator has everything you need.</p>
         <NuxtLink
-          to="/qr-generator"
+          to="/tools/qr-code-generator"
           class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-4 rounded-2xl font-black text-lg transition-all shadow-xl shadow-indigo-500/20 active:scale-95"
         >
           Go to QR Generator →

@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import QrcodeVue from 'qrcode.vue'
 import { ref, computed } from 'vue'
-import { Link, Phone, MessageSquare, User, Download, Share2, Copy, Check, Image as ImageIcon, X } from 'lucide-vue-next'
+import { Link, Phone, MessageSquare, User, Wifi, Mail, Download, Share2, Copy, Check, Image as ImageIcon, X } from 'lucide-vue-next'
 
 const tabs = [
   { id: 'text', name: 'Text / Link', icon: Link },
   { id: 'phone', name: 'Phone', icon: Phone },
   { id: 'sms', name: 'SMS', icon: MessageSquare },
   { id: 'vcard', name: 'vCard', icon: User },
+  { id: 'wifi', name: 'Wi-Fi', icon: Wifi },
+  { id: 'email', name: 'Email', icon: Mail },
 ]
 
 const activeTab = ref('text')
@@ -17,6 +19,12 @@ const copied = ref(false)
 const textData = ref('')
 const phoneData = ref({ number: '', countryCode: '+1' })
 const smsData = ref({ number: '', countryCode: '+1', message: '' })
+const wifiData = ref({ ssid: '', password: '', encryption: 'WPA', hidden: false })
+const emailData = ref({ to: '', subject: '', body: '' })
+
+// Escapes special characters in the Wi-Fi QR format (\ ; , : ")
+const wifiEscape = (v: string) => v.replace(/([\\;,:"])/g, '\\$1')
+
 const vCardData = ref({
   firstName: '',
   lastName: '',
@@ -28,7 +36,7 @@ const vCardData = ref({
 
 const qrValue = computed(() => {
   if (activeTab.value === 'text') {
-    return textData.value || 'https://qr-generator-premium.com'
+    return textData.value || 'https://toolcom.org'
   }
   if (activeTab.value === 'phone') {
     if (!phoneData.value.number) return 'tel:+1234567890'
@@ -52,7 +60,22 @@ const qrValue = computed(() => {
       `EMAIL:${vCardData.value.email}`,
       `URL:${vCardData.value.website}`,
       'END:VCARD'
-    ].filter(line => !line.endsWith(': ')).join('\n')
+    ].filter(line => !line.endsWith(':') && line !== 'FN: ').join('\n')
+  }
+  if (activeTab.value === 'wifi') {
+    const w = wifiData.value
+    if (!w.ssid) return 'WIFI:T:WPA;S:MyNetwork;P:password;;'
+    const pass = w.encryption === 'nopass' ? '' : `P:${wifiEscape(w.password)};`
+    return `WIFI:T:${w.encryption};S:${wifiEscape(w.ssid)};${pass}${w.hidden ? 'H:true;' : ''};`
+  }
+  if (activeTab.value === 'email') {
+    const e = emailData.value
+    if (!e.to) return 'mailto:hello@example.com'
+    const params = [
+      e.subject ? `subject=${encodeURIComponent(e.subject)}` : '',
+      e.body ? `body=${encodeURIComponent(e.body)}` : ''
+    ].filter(Boolean).join('&')
+    return `mailto:${e.to}${params ? `?${params}` : ''}`
   }
   return ''
 })
@@ -104,6 +127,23 @@ const downloadQr = () => {
   }
 }
 
+// Vector download: serialises the hidden SVG render of the same QR code
+const downloadSvg = () => {
+  const svg = document.querySelector('.qr-svg svg') as SVGSVGElement | null
+  if (!svg) return
+  const clone = svg.cloneNode(true) as SVGSVGElement
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+  clone.setAttribute('width', '1024')
+  clone.setAttribute('height', '1024')
+  const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.download = `qr-code-${activeTab.value}-${Date.now()}.svg`
+  link.href = url
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 const copyToClipboard = async () => {
     try {
         await navigator.clipboard.writeText(qrValue.value)
@@ -131,7 +171,7 @@ const shareQr = async () => {
         try {
             await navigator.share({
                 title: 'Check out my QR Code',
-                text: 'Generated with Premium QR Generator',
+                text: 'Generated with ToolCom QR Code Generator',
                 url: window.location.href
             })
         } catch (err) {
@@ -181,6 +221,46 @@ const shareQr = async () => {
                     placeholder="https://example.com or Enter your text here..."
                     class="w-full bg-slate-800/50 border border-white/10 rounded-2xl p-5 text-lg text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 min-h-[160px] transition-all"
                   ></textarea>
+                </div>
+
+                <!-- Wi-Fi -->
+                <div v-if="activeTab === 'wifi'" class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 ml-1 mb-2">Network name (SSID)</label>
+                    <input v-model="wifiData.ssid" type="text" placeholder="e.g. Cafe_Guest" class="w-full bg-slate-800/50 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 ml-1 mb-2">Security</label>
+                    <select v-model="wifiData.encryption" class="w-full bg-slate-800/50 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                      <option value="WPA">WPA / WPA2 / WPA3 (most common)</option>
+                      <option value="WEP">WEP (old routers)</option>
+                      <option value="nopass">No password (open network)</option>
+                    </select>
+                  </div>
+                  <div v-if="wifiData.encryption !== 'nopass'">
+                    <label class="block text-sm font-medium text-slate-300 ml-1 mb-2">Password</label>
+                    <input v-model="wifiData.password" type="text" placeholder="Wi-Fi password" class="w-full bg-slate-800/50 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+                  </div>
+                  <label class="flex items-center gap-2 text-sm text-slate-400 ml-1">
+                    <input v-model="wifiData.hidden" type="checkbox" class="accent-indigo-500" /> Hidden network
+                  </label>
+                  <p class="text-xs text-slate-500 ml-1">Your password is only used to draw the code in your browser. It is never sent to ToolCom.</p>
+                </div>
+
+                <!-- Email -->
+                <div v-if="activeTab === 'email'" class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 ml-1 mb-2">Send to</label>
+                    <input v-model="emailData.to" type="email" placeholder="you@example.com" class="w-full bg-slate-800/50 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 ml-1 mb-2">Subject (optional)</label>
+                    <input v-model="emailData.subject" type="text" placeholder="e.g. Feedback about my visit" class="w-full bg-slate-800/50 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 ml-1 mb-2">Message (optional)</label>
+                    <textarea v-model="emailData.body" rows="4" placeholder="Pre-filled message text" class="w-full bg-slate-800/50 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"></textarea>
+                  </div>
                 </div>
 
                 <!-- Phone -->
@@ -350,17 +430,40 @@ const shareQr = async () => {
                     :image-settings="imageSettings"
                     render-as="canvas"
                 />
+                <!-- Hidden vector copy used for SVG download -->
+                <div class="qr-svg hidden" aria-hidden="true">
+                    <qrcode-vue
+                        :value="qrValue"
+                        :size="qrSize"
+                        :level="qrLevel"
+                        :background="qrBackground"
+                        :foreground="qrForeground"
+                        :margin="qrMargin"
+                        :image-settings="imageSettings"
+                        render-as="svg"
+                    />
+                </div>
             </div>
             
             <div class="w-full space-y-4">
-                <button 
-                    @click="downloadQr"
-                    class="w-full group bg-indigo-600 hover:bg-indigo-500 text-white p-5 rounded-2xl flex items-center justify-center gap-3 font-bold text-lg transition-all shadow-xl shadow-indigo-500/20 active:scale-95"
-                >
-                    <Download class="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
-                    Download Premium QR
-                </button>
-                
+                <div class="grid grid-cols-2 gap-4">
+                    <button
+                        @click="downloadQr"
+                        class="group bg-indigo-600 hover:bg-indigo-500 text-white p-5 rounded-2xl flex items-center justify-center gap-2 font-bold text-lg transition-all shadow-xl shadow-indigo-500/20 active:scale-95"
+                    >
+                        <Download class="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
+                        PNG
+                    </button>
+                    <button
+                        @click="downloadSvg"
+                        class="group bg-slate-900 hover:bg-slate-800 text-white p-5 rounded-2xl flex items-center justify-center gap-2 font-bold text-lg transition-all shadow-xl active:scale-95"
+                    >
+                        <Download class="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
+                        SVG
+                    </button>
+                </div>
+                <p class="text-center text-xs text-slate-500">PNG for screens &amp; social media · SVG for print (scales to any size)</p>
+
                 <div class="grid grid-cols-2 gap-4">
                     <button 
                         @click="copyToClipboard"
@@ -381,7 +484,7 @@ const shareQr = async () => {
             </div>
 
             <div class="mt-8 text-center">
-                 <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em] font-black">Scanning Optimized for Retina Displays</p>
+                 <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em] font-black">Generated in your browser · Never expires · No watermark</p>
                  <div class="mt-4 flex justify-center gap-1">
                      <div v-for="i in 3" :key="i" class="w-1.5 h-1.5 rounded-full bg-indigo-500/20"></div>
                  </div>

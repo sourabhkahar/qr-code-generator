@@ -6,7 +6,7 @@ useHead({
     { name: 'keywords', content: 'qr code menu restaurant, contactless menu, digital menu qr code, restaurant qr code, how to make qr code menu' },
     { property: 'og:title', content: 'The Complete Guide to QR Code Menus for Restaurants' },
     { property: 'og:description', content: 'How to set up, design, and manage a contactless QR menu that guests love.' },
-    { property: 'og:url', content: 'https://qr-gen.com/blog/qr-codes-for-restaurants' },
+    { property: 'og:url', content: 'https://toolcom.org/blog/qr-codes-for-restaurants' },
     { property: 'og:type', content: 'article' },
   ],
   script: [
@@ -17,8 +17,8 @@ useHead({
         "@type": "Article",
         "headline": "The Complete Guide to QR Code Menus for Restaurants",
         "description": "Step-by-step guide to setting up QR code menus for your restaurant.",
-        "author": { "@type": "Organization", "name": "QR GEN" },
-        "publisher": { "@type": "Organization", "name": "QR GEN" },
+        "author": { "@type": "Organization", "name": "ToolCom" },
+        "publisher": { "@type": "Organization", "name": "ToolCom" },
         "datePublished": "2025-05-15",
         "dateModified": "2025-05-15"
       })
@@ -110,7 +110,7 @@ useHead({
 
           <h2 class="text-3xl font-black text-white">Step 2: Generate Your QR Code</h2>
           <p>
-            Once your menu URL is ready, creating the QR code takes about 30 seconds. Open our free <NuxtLink to="/qr-generator" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">QR Code Generator</NuxtLink>, select the "URL" type, paste your menu link, and click generate. You can then:
+            Once your menu URL is ready, creating the QR code takes about 30 seconds. Open our free <NuxtLink to="/tools/qr-code-generator" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">QR Code Generator</NuxtLink>, select the "URL" type, paste your menu link, and click generate. You can then:
           </p>
           <ul class="list-disc list-inside space-y-2">
             <li>Customize the colors to match your restaurant's brand (e.g., a warm terracotta for an Italian bistro)</li>
@@ -172,7 +172,7 @@ useHead({
           <h3 class="text-2xl font-black text-white mb-4">Create Your Restaurant QR Code Now</h3>
           <p class="text-slate-400 mb-8">Free, customizable, and ready to print in SVG format. No account needed.</p>
           <NuxtLink
-            to="/qr-generator"
+            to="/tools/qr-code-generator"
             class="inline-block bg-orange-600 hover:bg-orange-500 text-white px-10 py-4 rounded-2xl font-black text-lg transition-all shadow-xl shadow-orange-500/20 active:scale-95"
           >
             Generate Menu QR Code →

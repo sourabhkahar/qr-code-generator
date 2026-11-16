@@ -6,7 +6,7 @@ useHead({
     { name: 'keywords', content: 'qr code for business, business qr code strategy, qr code marketing 2025, qr code campaigns, grow business with qr codes' },
     { property: 'og:title', content: 'How to Use QR Codes to Grow Your Business in 2025' },
     { property: 'og:description', content: 'Proven QR code strategies for small and medium businesses.' },
-    { property: 'og:url', content: 'https://qr-gen.com/blog/qr-codes-for-business' },
+    { property: 'og:url', content: 'https://toolcom.org/blog/qr-codes-for-business' },
     { property: 'og:type', content: 'article' },
   ],
   script: [
@@ -17,8 +17,8 @@ useHead({
         '@type': 'Article',
         headline: 'How to Use QR Codes to Grow Your Business in 2025',
         description: 'Learn proven strategies to use QR codes for business growth.',
-        author: { '@type': 'Organization', name: 'QR GEN' },
-        publisher: { '@type': 'Organization', name: 'QR GEN', logo: { '@type': 'ImageObject', url: 'https://qr-gen.com/logo.png' } },
+        author: { '@type': 'Organization', name: 'ToolCom' },
+        publisher: { '@type': 'Organization', name: 'ToolCom', logo: { '@type': 'ImageObject', url: 'https://toolcom.org/android-chrome-512x512.png' } },
         datePublished: '2025-05-28',
         dateModified: '2025-05-28'
       })
@@ -173,7 +173,7 @@ const roiMetrics = [
 
           <h2 class="text-3xl font-black text-white">Getting Started: The Right Tool</h2>
           <p>
-            Creating a high-quality, customized QR code takes seconds with the right tool. Our free QR code generator supports all major data types — URL, Wi-Fi, vCard, SMS, Email, and plain text — and lets you customize colors and download in SVG, PNG, or PDF format. No sign-up required.
+            Creating a high-quality, customized QR code takes seconds with the right tool. Our free QR code generator supports all major data types — URL, Wi-Fi, vCard, SMS, Email, and plain text — and lets you customize colors and download as SVG or PNG. No sign-up required.
           </p>
         </div>
 
@@ -182,7 +182,7 @@ const roiMetrics = [
           <h3 class="text-2xl font-black text-white mb-4">Create Your First Business QR Code</h3>
           <p class="text-slate-400 mb-8">Free, instant, no sign-up required. Customize colors and download in any format.</p>
           <NuxtLink
-            to="/qr-generator"
+            to="/tools/qr-code-generator"
             class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-4 rounded-2xl font-black text-lg transition-all shadow-xl shadow-indigo-500/20 active:scale-95"
           >
             Go to QR Generator →

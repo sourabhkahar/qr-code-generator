@@ -8,6 +8,18 @@
       "**/node_modules/**"
     ],
     "cleanUrls": true,
-    "trailingSlash": false
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/qr-generator",
+        "destination": "/tools/qr-code-generator",
+        "type": 301
+      },
+      {
+        "source": "/favicon-generator",
+        "destination": "/tools/favicon-generator",
+        "type": 301
+      }
+    ]
   }
 }

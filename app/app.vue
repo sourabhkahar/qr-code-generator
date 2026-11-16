@@ -6,28 +6,30 @@ const canonicalUrl = computed(() => `${config.public.siteUrl}${route.path === '/
 // Global SEO and Ads Configuration
 useHead({
   titleTemplate: (titleChunk) => {
-    return titleChunk ? `${titleChunk} | QR Code Generator` : 'Free QR Code Generator - Create Custom QR Codes';
+    return titleChunk ? `${titleChunk} | ToolCom` : 'ToolCom - Free Online Tools That Run in Your Browser';
   },
   htmlAttrs: {
     lang: 'en',
     dir: 'ltr'
   },
   meta: [
-    { name: 'description', content: 'Create beautiful, high-quality QR codes for free. Supports URLs, Text, WiFi, vCard, and more. Customize with logos and download in SVG/PNG/PDF.' },
-    { name: 'author', content: 'QR Code Generator Team' },
+    { name: 'description', content: 'ToolCom offers free, fast, privacy-friendly online tools — QR code generator, favicon generator and more. Everything runs instantly in your browser, no sign-up needed.' },
+    { name: 'author', content: 'ToolCom' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     { charset: 'utf-8' },
     // Open Graph
-    { property: 'og:site_name', content: 'QR Code Generator' },
+    { property: 'og:site_name', content: 'ToolCom' },
+    { property: 'og:url', content: canonicalUrl },
     { property: 'og:type', content: 'website' },
     { property: 'og:locale', content: 'en_US' },
     // Twitter
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:site', content: '@qrgen' },
   ],
   link: [
     { rel: 'canonical', href: canonicalUrl },
     { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+    { rel: 'manifest', href: '/site.webmanifest' },
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
     { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap' }
